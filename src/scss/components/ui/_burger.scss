@@ -1,0 +1,74 @@
+$burgerMQ: em(1170);
+
+.burger {
+  $width: 2.8rem;
+  $height: 1.6rem;
+  $bgColor: #fff;
+
+  display: none;
+
+  @media (max-width: $burgerMQ) {
+    position: relative;
+    z-index: 15;
+    display: block;
+    margin: 1.2rem 0.6rem;
+    width: $width;
+    height: $height;
+    background-color: transparent;
+
+    &::after,
+    &::before,
+    span {
+      content: "";
+      position: absolute;
+      left: 0;
+      border-radius: 0.1rem;
+      width: 100%;
+      height: 0.2rem;
+      background-color: $bgColor;
+    }
+
+    &::before {
+      top: 0;
+      transition:
+        transform var(--transition),
+        top var(--transition);
+    }
+
+    &::after {
+      bottom: 0;
+      transition:
+        transform var(--transition),
+        bottom var(--transition);
+    }
+
+    span {
+      top: 50%;
+      transform: translateY(-50%);
+      transition: transform var(--transition);
+    }
+
+    &--active {
+      &::before {
+        top: 50%;
+        transform: translateY(-50%) rotate(45deg);
+        transition:
+          transform var(--transition),
+          top var(--transition);
+      }
+
+      &::after {
+        bottom: 50%;
+        transform: translateY(50%) rotate(-45deg);
+        transition:
+          transform var(--transition),
+          bottom var(--transition);
+      }
+
+      span {
+        transform: scale(0);
+        transition: transform var(--transition);
+      }
+    }
+  }
+}

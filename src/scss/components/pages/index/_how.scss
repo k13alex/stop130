@@ -1,0 +1,54 @@
+.how {
+  padding-top: 4rem;
+
+  &__wrapper {
+    display: flex;
+    border-radius: 1.6rem;
+    padding: 2.5rem;
+    background: rgba(67, 59, 233, 0.03);
+    background-image: url("../img/how-img.png");
+    background-position: right bottom;
+    background-size: auto;
+    background-repeat: no-repeat;
+    gap: 2rem;
+
+    @media (max-width: em(930)) {
+      height: 25rem;
+    }
+
+    @media (max-width: em(380)) {
+      background-position: -20% bottom;
+    }
+  }
+
+  &__ico {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.7rem;
+    min-width: fluid(5.5rem, 3.5rem);
+    min-height: fluid(5.5rem, 3.5rem);
+    max-width: fluid(5.5rem, 3.5rem);
+    max-height: fluid(5.5rem, 3.5rem);
+    background: #d1cbf7;
+
+    img {
+      width: fluid(3.3rem, 2rem);
+    }
+  }
+
+  &__caption {
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: fluid(1.8rem, 1.6rem);
+    color: #050c16;
+  }
+
+  &__text {
+    margin-top: 0.7rem;
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: fluid(1.4rem, 1.2rem);
+    color: #050c16;
+  }
+}

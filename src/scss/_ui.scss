@@ -1,0 +1,75 @@
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  width: 1px;
+  height: 1px;
+  clip: rect(0 0 0 0);
+}
+
+.default {
+  &__caption {
+    margin-inline: auto;
+    border-radius: 1rem;
+    padding: 0.5rem 1.5rem;
+    width: max-content;
+    font-family: var(--font-family);
+    font-weight: 600;
+    font-size: fluid(1.4rem, 1.2rem);
+    line-height: 150%;
+    text-align: center;
+    text-transform: uppercase;
+    color: #433be9;
+    background: rgba(67, 59, 233, 0.05);
+
+    @media (max-width: em(600)) {
+      margin-inline: 0;
+    }
+  }
+
+  &__title {
+    margin-top: 1.5rem;
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: fluid(5.5rem, 3.5rem);
+    line-height: 120%;
+    text-align: center;
+    color: #050c16;
+
+    @media (max-width: em(600)) {
+      text-align: left;
+    }
+
+    span {
+      color: #433be9;
+    }
+  }
+
+  &__text {
+    margin-top: 1.5rem;
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: fluid(1.8rem, 1.6rem);
+    line-height: 150%;
+    text-align: center;
+    color: #050c16;
+
+    @media (max-width: em(600)) {
+      text-align: left;
+    }
+  }
+}
+
+// Ошибка валидации телефона (phone-mask.js)
+.phone-error {
+  margin-top: 0.6rem;
+  font-size: 1.4rem;
+  line-height: 130%;
+  color: #ff4d4f;
+}
+
+input.is-invalid {
+  border-color: #ff4d4f !important;
+}

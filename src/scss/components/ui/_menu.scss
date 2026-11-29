@@ -1,0 +1,53 @@
+$burgerMQ: em(1170);
+
+.menu {
+  &__list {
+    display: flex;
+    align-items: center;
+
+    @media (max-width: $burgerMQ) {
+      flex-direction: column;
+      margin: auto;
+      padding-block: 4rem;
+    }
+  }
+
+  &__item {
+    &:not(:last-child) {
+      margin-right: 2rem;
+
+      @media (max-width: $burgerMQ) {
+        margin-right: 0;
+        margin-bottom: 3rem;
+      }
+    }
+
+    a {
+      font-family: var(--font-family);
+      font-weight: 400;
+      font-size: 1.4rem;
+      line-height: 130%;
+      color: #fff;
+    }
+  }
+
+  @media (max-width: $burgerMQ) {
+    position: fixed;
+    left: -100%;
+    top: 13rem;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 2rem;
+    width: 100%;
+    max-width: calc(100% - 3rem);
+    background-color: var(--clr-default-900);
+    transition: left var(--transition);
+
+    &--active {
+      left: 1.5rem;
+      transition: left var(--transition);
+    }
+  }
+}

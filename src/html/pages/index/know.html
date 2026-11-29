@@ -1,0 +1,299 @@
+<section class="know" id="know">
+  <div class="container">
+    <div class="default__caption">захист водіїв по ст.130 купап</div>
+    <h2 class="default__title">
+      Дізнайтесь, чи є шанси <br />
+      <span>повернути права у вашій справі</span>
+    </h2>
+    <div class="default__text">
+      Отримайте безкоштовний аналіз вашої ситуації від адвоката за 5 хвилин
+    </div>
+    <div class="know__wrapper">
+      <form id="know-form" class="know-form">
+        <div class="know-form__title">Розкажіть про вашу ситуацію</div>
+
+        <!-- Дата протокола -->
+        <div class="know-form__item" data-select="protocolDate">
+          <div class="know-form__around">
+            <div class="know-form__ico">
+              <img src="img/know-ico-1.svg" alt="" />
+            </div>
+            <div class="know-form__caption">Коли склали протокол?</div>
+          </div>
+          <div class="know-form__answ">
+            <input
+              type="date"
+              class="know-form__input"
+              name="protocol"
+              aria-label="Дата складання протоколу"
+            />
+          </div>
+        </div>
+
+        <!-- Суд -->
+        <div class="know-form__item" data-select="court">
+          <div class="know-form__around">
+            <div class="know-form__ico">
+              <img src="img/know-ico-2.svg" alt="" />
+            </div>
+            <div class="know-form__caption">Чи був суд у вашій справі?</div>
+          </div>
+          <div class="know-form__answ">
+            <button type="button" class="know-form__input" data-value="Так">
+              Так
+            </button>
+            <button type="button" class="know-form__input" data-value="Ні">
+              Ні
+            </button>
+            <input type="hidden" name="court" value="" />
+          </div>
+        </div>
+
+        <!-- Штраф -->
+        <div class="know-form__item" data-select="fine">
+          <div class="know-form__around">
+            <div class="know-form__ico">
+              <img src="img/know-ico-3.svg" alt="" />
+            </div>
+            <div class="know-form__caption">Чи сплачений штраф?</div>
+          </div>
+          <div class="know-form__answ">
+            <button type="button" class="know-form__input" data-value="Так">
+              Так
+            </button>
+            <button type="button" class="know-form__input" data-value="Ні">
+              Ні
+            </button>
+            <input type="hidden" name="fine" value="" />
+          </div>
+        </div>
+
+        <!-- Телефон -->
+        <div class="know-form__item" data-select="phone">
+          <div class="know-form__around">
+            <div class="know-form__ico">
+              <img src="img/know-ico-4.svg" alt="" />
+            </div>
+            <div class="know-form__caption">Ваш телефон</div>
+          </div>
+          <div class="know-form__answ">
+            <input
+              type="tel"
+              class="know-form__input"
+              name="phone"
+              placeholder="+38 (0XX) XXX-XX-XX"
+            />
+          </div>
+        </div>
+        <div class="know__error"></div>
+
+        <button type="submit" class="know-form__btn">
+          Отримати аналіз справи
+          <img src="img/hero-ico-btn.svg" alt="" aria-hidden="true" />
+        </button>
+
+        <div class="know-form__confidence">
+          <img src="img/faq-free-ico.svg" alt="" />
+          Ваші дані захищені та не передаються третім особам
+        </div>
+      </form>
+
+      <div class="know-info">
+        <div class="know-info__title">Чому нам довіряють?</div>
+        <div class="know-info__item">
+          <div class="know-info__ico">
+            <img
+              src="img/know-ico-5.svg"
+              alt=""
+              loading="lazy"
+              aria-hidden="true"
+            />
+          </div>
+          <div>
+            <div class="know-info__caption">Аналіз до 5 хвилин</div>
+            <div class="know-info__text">
+              Швидко перевіримо документи та обставини лише вашої справи
+            </div>
+          </div>
+        </div>
+        <div class="know-info__item">
+          <div class="know-info__ico">
+            <img
+              src="img/know-ico-6.svg"
+              alt=""
+              loading="lazy"
+              aria-hidden="true"
+            />
+          </div>
+          <div>
+            <div class="know-info__caption">Конфіденційно</div>
+            <div class="know-info__text">
+              Ваша інформація та ситуація залишаються лише між нами
+            </div>
+          </div>
+        </div>
+        <div class="know-info__item">
+          <div class="know-info__ico">
+            <img
+              src="img/know-ico-7.svg"
+              alt=""
+              loading="lazy"
+              aria-hidden="true"
+            />
+          </div>
+          <div>
+            <div class="know-info__caption">Безкоштовно</div>
+            <div class="know-info__text">
+              Аналіз та оцінка перспектив абсолютно безкоштовні
+            </div>
+          </div>
+        </div>
+        <div class="know-info__item">
+          <div class="know-info__ico">
+            <img
+              src="img/know-ico-8.svg"
+              alt=""
+              loading="lazy"
+              aria-hidden="true"
+            />
+          </div>
+          <div>
+            <div class="know-info__caption">По всій Україні</div>
+            <div class="know-info__text">
+              Працюємо онлайн, захищаємо водіїв у судах по всій країні
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("know-form");
+    const errorBox = document.querySelector(".know__error");
+    const submitBtn = form.querySelector("button.know-form__btn");
+
+    function showError(msg) {
+      if (!errorBox) return;
+      errorBox.textContent = msg;
+      errorBox.style.display = "block";
+      errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    function clearError() {
+      if (!errorBox) return;
+      errorBox.textContent = "";
+      errorBox.style.display = "none";
+    }
+
+    // Делегирование кликов по кнопкам Так/Ні
+    form.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-value]");
+      if (!btn) return;
+      const item = btn.closest(".know-form__item");
+      if (!item) return;
+      const buttons = item.querySelectorAll("button[data-value]");
+      let hidden = item.querySelector("input[type=hidden]");
+      buttons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (!hidden) {
+        const name = item.dataset.select || "";
+        if (name) {
+          hidden = document.createElement("input");
+          hidden.type = "hidden";
+          hidden.name = name;
+          item.appendChild(hidden);
+        }
+      }
+      if (hidden) hidden.value = btn.dataset.value || "";
+      clearError();
+    });
+
+    // Очистка ошибки при изменении даты
+    const dateInput = form.querySelector('input[type="date"][name="protocol"]');
+    if (dateInput) {
+      dateInput.addEventListener("input", () => {
+        if (dateInput.value) clearError();
+      });
+    }
+
+    function validate(values) {
+      if (!values.protocol) return "Вкажіть дату складання протоколу.";
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(values.protocol))
+        return "Невірний формат дати.";
+      if (!values.court) return "Вкажіть, чи був суд у вашій справі.";
+      if (!values.fine) return "Вкажіть, чи сплачений штраф.";
+      return null;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const fd = new FormData(form);
+      const obj = {};
+      for (const [k, v] of fd.entries())
+        obj[k] = typeof v === "string" ? v.trim() : v;
+
+      ["court", "fine"].forEach((name) => {
+        if (!obj[name]) {
+          const item = form.querySelector(
+            `.know-form__item[data-select="${name}"]`,
+          );
+          if (item) {
+            const active = item.querySelector("button.active");
+            if (active) obj[name] = active.dataset.value || "";
+          }
+        }
+      });
+
+      const err = validate(obj);
+      if (err) return showError(err);
+
+      submitBtn.disabled = true;
+      const orig = submitBtn.innerHTML;
+
+      if (obj.phone) {
+        obj.phone = obj.phone.replace(/\D/g, "");
+      }
+
+      submitBtn.innerHTML = "Відправляємо...";
+
+      // Демо-режим (GitHub Pages): бэкенда нет — сразу показываем страницу «Спасибо»
+      if (location.hostname.endsWith("github.io")) {
+        window.location.href = "thank.html";
+        return;
+      }
+
+      // Отправка формы
+      try {
+        const res = await fetch("/api/lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(obj),
+        });
+        if (!res.ok) {
+          let text = `Помилка сервера: ${res.status}`;
+          try {
+            const j = await res.json();
+            text = j.error || j.message || text;
+          } catch {
+            try {
+              const t = await res.text();
+              if (t) text = t;
+            } catch {}
+          }
+          throw new Error(text);
+        }
+        await res.json().catch(() => {});
+        window.location.href = "thank.html";
+      } catch (err) {
+        console.error(err);
+        showError("Сталася помилка при відправці: " + (err.message || err));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = orig;
+      }
+    });
+  });
+</script>

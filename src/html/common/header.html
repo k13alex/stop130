@@ -1,0 +1,26 @@
+<header class="header">
+  <div class="container">
+    <div class="header__wrapper">
+      @include("../ui/logo.html") @include("../ui/menu.html")
+      <div class="header-call header-call_pc">
+        <div class="header-call__ico">
+          <picture>
+            <source srcset="img/header-ico-tel.webp" type="image/webp" />
+            <img
+              src="img/header-ico-tel.png"
+              width="40"
+              height="40"
+              alt="Телефон"
+              aria-hidden="true"
+            />
+          </picture>
+        </div>
+        <div class="header-call__wrap">
+          <a href="tel:+380000000000">+38 (000) 000-00-00</a>
+          <span> Щодня з 8:00 до 22:00 </span>
+        </div>
+      </div>
+      @include("../ui/burger.html")
+    </div>
+  </div>
+</header>

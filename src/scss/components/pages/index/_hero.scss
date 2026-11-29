@@ -1,0 +1,403 @@
+.hero {
+  padding-top: fluid(10rem, 5rem);
+
+  .hero-deal__percent.green,
+  .hero-deal__result.green {
+    color: #28a745; /* зелёный */
+  }
+
+  .hero-deal__percent.yellow,
+  .hero-deal__result.yellow {
+    color: #ffc107; /* жёлтый */
+  }
+
+  .hero-deal__percent.red,
+  .hero-deal__result.red {
+    color: #dc3545; /* красный */
+  }
+
+  .hero-deal__percent,
+  .hero-deal__result {
+    transition: color 0.3s ease; /* плавная смена цвета */
+  }
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5rem;
+
+    @media (max-width: em(900)) {
+      flex-direction: column;
+    }
+  }
+
+  &-info {
+    &__military {
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(67, 59, 233, 0.3);
+      border-radius: 100rem;
+      padding: 0.4rem 1.5rem 0.4rem 1rem;
+      width: max-content;
+      font-family: var(--second-family);
+      font-weight: 400;
+      font-size: fluid(1.6rem, 1.4rem);
+      line-height: 150%;
+      color: #433be9;
+      background: rgba(67, 59, 233, 0.1);
+      gap: 0.3rem;
+
+      span {
+        font-family: var(--second-family);
+        font-weight: 700;
+        font-size: 2.2rem;
+        line-height: 150%;
+        color: #433be9;
+      }
+    }
+
+    &__title {
+      position: relative;
+      font-family: var(--font-family);
+      font-weight: 700;
+      font-size: fluid(5.5rem, 3.3rem);
+      line-height: 120%;
+      color: #050c16;
+
+      &-row {
+        display: block;
+        width: max-content;
+        @media (max-width: em(500)) {
+          display: flex;
+          flex-direction: column;
+        }
+
+        img {
+          position: absolute;
+          right: 10%;
+          top: -20%;
+          width: fluid(14.8rem, 9.195rem);
+          transform: translateY(-50%) rotate(16deg);
+
+          @media (max-width: em(500)) {
+            position: static;
+            margin-top: 2rem;
+            transform: translateY(0%) rotate(0deg);
+          }
+        }
+      }
+
+      span {
+        color: #433be9;
+      }
+    }
+
+    &__text {
+      margin-top: 1.5rem;
+      max-width: 41rem;
+      font-family: var(--font-family);
+      font-weight: 400;
+      font-size: fluid(1.8rem, 1.6rem);
+      line-height: 150%;
+      color: #050c16;
+    }
+
+    &__analys {
+      display: flex;
+      align-items: center;
+      margin-top: 3rem;
+      gap: 1.5rem;
+
+      img {
+        min-width: 5rem;
+        min-height: 5rem;
+        max-width: 5rem;
+        max-height: 5rem;
+      }
+
+      span {
+        max-width: 31.5rem;
+        font-family: var(--font-family);
+        font-weight: 400;
+        font-size: fluid(1.6rem, 1.4rem);
+        line-height: 150%;
+        color: #050c16;
+      }
+    }
+  }
+
+  &-deal {
+    border-radius: 2.5rem;
+    padding: fluid(3.5rem, 2rem);
+    width: 100%;
+    max-width: fluid(51rem, 28rem);
+    box-shadow: 0 12px 30px 0 #e8e7f9;
+    background-color: #fff;
+
+    @media (max-width: em(900)) {
+      max-width: 100%;
+    }
+
+    &__caption {
+      font-family: var(--second-family);
+      font-weight: 600;
+      font-size: fluid(1.6rem, 1.4rem);
+      line-height: 150%;
+      text-transform: uppercase;
+      color: #433be9;
+    }
+
+    &__wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    &__step {
+      display: none;
+
+      &.show {
+        display: block;
+      }
+    }
+
+    &__header {
+      display: flex;
+      align-items: center;
+      margin-top: 1rem;
+      gap: 1.5rem;
+    }
+
+    &__img {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1rem;
+      width: 5rem;
+      height: 5rem;
+      background: rgba(67, 59, 233, 0.05);
+    }
+
+    &__name {
+      font-family: var(--second-family);
+      font-weight: 700;
+      font-size: fluid(1.8rem, 1.6rem);
+      line-height: 150%;
+      color: #050c16;
+    }
+
+    &__prospect {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2rem;
+      border: 0.1rem solid rgba(5, 12, 22, 0.1);
+      border-radius: 1.5rem;
+      padding: 1.5rem fluid(2.5rem, 2rem);
+      background: #f8f9fe;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      margin-top: 2rem;
+      width: 100%;
+      box-sizing: border-box;
+      gap: 12px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .text-input {
+      outline: none;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      width: 100%;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 16px;
+      color: #333333;
+      background-color: #ffffff;
+      transition: all 0.2s ease-in-out;
+    }
+
+    /* Стили для плейсхолдера (серый текст, как на скрине) */
+    .text-input::placeholder {
+      color: #999999;
+      opacity: 1;
+    }
+
+    /* Эффект при наведении */
+    .text-input:hover {
+      border-color: #b0a9f0;
+    }
+
+    /* Эффект при клике (фокусе) в поле */
+    .text-input:focus {
+      border-color: #5d53c4;
+      box-shadow: 0 0 0 3px rgba(93, 83, 196, 0.1); /* Легкое свечение */
+      background-color: #f7f6ff;
+    }
+
+    &__main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    &__mark {
+      font-family: var(--font-family);
+      font-weight: 700;
+      font-size: fluid(1.6rem, 1.4rem);
+      line-height: 150%;
+      color: #050c16;
+    }
+
+    &__result {
+      border-radius: 1.5rem;
+      padding: 0.5rem 1.5rem;
+      width: max-content;
+      font-family: var(--font-family);
+      font-weight: 600;
+      font-size: fluid(1.4rem, 1.2rem);
+      line-height: 150%;
+      color: #26c777;
+      background: rgba(38, 199, 119, 0.1);
+    }
+
+    &__percent {
+      font-family: var(--font-family);
+      font-weight: 700;
+      font-size: fluid(5rem, 2.5rem);
+      line-height: 150%;
+      color: #26c777;
+    }
+
+    &__btns {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    &__btn {
+      display: flex;
+      flex-grow: 1;
+      flex-basis: 34%;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2rem;
+      border-radius: 1.5rem;
+      padding-block: 2rem;
+      width: 100%;
+      font-family: var(--font-family);
+      font-weight: 700;
+      font-size: fluid(1.8rem, 1.4rem);
+      line-height: 150%;
+      color: #fff;
+      background: #433be9;
+      gap: 1.5rem;
+
+      &_ghost {
+        border: 1px solid #433be9;
+        border-radius: 1.5rem;
+        padding: 1.5rem 2.5rem 1.5rem 1.5rem;
+        color: #433be9;
+        background-color: #fff;
+      }
+    }
+
+    &__free {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.5rem;
+      font-family: var(--font-family);
+      font-weight: 400;
+      font-size: fluid(1.4rem, 1.2rem);
+      line-height: 150%;
+      color: #050c16;
+      gap: 1rem;
+    }
+  }
+
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    margin-top: 2rem;
+    width: 100%;
+    gap: 1.2rem;
+  }
+
+  .radio-label {
+    display: flex;
+    align-items: center;
+    border: 0.1rem solid #e0e0e0;
+    border-radius: 12px;
+    padding: 1.6rem 2rem;
+    font-size: 1.6rem;
+    color: #666666;
+    background-color: #ffffff;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* Прячем стандартную радио-кнопку */
+  .radio-input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  /* Создаем кастомный круг */
+  .custom-radio {
+    position: relative;
+    flex-shrink: 0;
+    margin-right: 1.4rem;
+    border: 0.1rem solid #cccccc;
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+  }
+
+  /* Стили для выбранного состояния */
+  .radio-input:checked + .radio-label {
+    border-color: #5d53c4;
+    color: #5d53c4;
+    background-color: #f7f6ff;
+  }
+
+  .radio-input:checked + .radio-label .custom-radio {
+    border-color: #5d53c4;
+    background-color: #f7f6ff;
+  }
+
+  /* Точка внутри выбранной радио-кнопки */
+  .custom-radio::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: none;
+    border-radius: 50%;
+    width: 1.2rem;
+    height: 1.2rem;
+    background: #5d53c4;
+    transform: translate(-50%, -50%);
+  }
+
+  .radio-input:checked + .radio-label .custom-radio::after {
+    display: block;
+  }
+
+  /* Эффект ховера для неактивных элементов */
+  .radio-label:hover {
+    border-color: #b0a9f0;
+  }
+}

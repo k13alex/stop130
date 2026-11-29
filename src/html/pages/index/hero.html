@@ -1,0 +1,566 @@
+<section class="hero">
+  <div class="container">
+    <div class="hero__wrapper">
+      <div class="hero-info">
+        <div class="hero-info__military">
+          <img
+            src="img/hero-military.svg"
+            width="30"
+            height="30"
+            alt=""
+            aria-hidden="true"
+          />
+          <span>-20%</span>
+          для військових
+        </div>
+        <h1 class="hero-info__title">
+          <span class="hero-info__title-row">
+            <picture>
+              <source srcset="img/hero-licence.webp" type="image/webp" />
+              <img
+                src="img/hero-licence.png"
+                width="148"
+                height="93"
+                alt=""
+                aria-hidden="true"
+              />
+            </picture>
+            Адвокат поверне
+          </span>
+          <span>права по 130 ст. КУпАП</span> <br />
+          або повернемо гроші
+        </h1>
+        <div class="hero-info__text">
+          Відповідь за 1 хвилину на основі 3 ключових факторів вашої справи
+        </div>
+        <div class="hero-info__analys">
+          <picture>
+            <source srcset="img/hero-ico-check.webp" type="image/webp" />
+            <img
+              src="img/hero-ico-check.png"
+              width="50"
+              height="50"
+              alt=""
+              aria-hidden="true"
+            />
+          </picture>
+          <span>
+            Аналізуємо практику судів та знаємо, як знайти порушення у вашій
+            справі
+          </span>
+        </div>
+      </div>
+      <div class="hero-deal">
+        <form id="hero-deal-form" class="hero-deal__wrap">
+          <!-- Протокол (Шаг 1) -->
+          <div class="hero-deal__step show">
+            <div class="hero-deal__caption">питання 1 із 3</div>
+            <div class="hero-deal__header">
+              <div class="hero-deal__img">
+                <img
+                  src="img/hero-ico-calendar.svg"
+                  width="30"
+                  height="30"
+                  alt=""
+                />
+              </div>
+              <div class="hero-deal__name">Коли склали протокол?</div>
+            </div>
+            <div class="radio-group">
+              <input
+                type="radio"
+                id="opt1"
+                name="protocol"
+                value="До 30 днів"
+                class="radio-input"
+                checked
+              />
+              <label for="opt1" class="radio-label"
+                ><span class="custom-radio"></span>До 30 днів</label
+              >
+
+              <input
+                type="radio"
+                id="opt2"
+                name="protocol"
+                value="До 6 місяців"
+                class="radio-input"
+              />
+              <label for="opt2" class="radio-label"
+                ><span class="custom-radio"></span>До 6 місяців</label
+              >
+
+              <input
+                type="radio"
+                id="opt3"
+                name="protocol"
+                value="Більше року"
+                class="radio-input"
+              />
+              <label for="opt3" class="radio-label"
+                ><span class="custom-radio"></span>Більше року</label
+              >
+
+              <input
+                type="radio"
+                id="opt4"
+                name="protocol"
+                value="Є судовий процес"
+                class="radio-input"
+              />
+              <label for="opt4" class="radio-label"
+                ><span class="custom-radio"></span>Є судовий процес</label
+              >
+            </div>
+            <div class="hero-deal__btns">
+              <button type="button" class="hero-deal__btn next-btn">
+                Далі
+                <img
+                  src="img/hero-ico-btn.svg"
+                  width="22"
+                  height="15"
+                  alt="" aria-hidden="true"
+                />
+              </button>
+            </div>
+          </div>
+
+          <!-- Суд (Шаг 2) -->
+          <div class="hero-deal__step">
+            <div class="hero-deal__caption">питання 2 із 3</div>
+            <div class="hero-deal__header">
+              <div class="hero-deal__img">
+                <img
+                  src="img/hero-ico-axe.svg"
+                  width="30"
+                  height="30"
+                  alt=""
+                />
+              </div>
+              <div class="hero-deal__name">Чи був суд?</div>
+            </div>
+            <div class="radio-group">
+              <input
+                type="radio"
+                id="court_not_held"
+                name="court"
+                value="Суд не відбувся"
+                class="radio-input"
+                checked
+              />
+              <label for="court_not_held" class="radio-label"
+                ><span class="custom-radio"></span>Суд не відбувся</label
+              >
+
+              <input
+                type="radio"
+                id="court_pending"
+                name="court"
+                value="Так, справа розглядається"
+                class="radio-input"
+              />
+              <label for="court_pending" class="radio-label"
+                ><span class="custom-radio"></span>Так, справа
+                розглядається</label
+              >
+
+              <input
+                type="radio"
+                id="court_lost_first"
+                name="court"
+                value="Так, програв першу інстанцію"
+                class="radio-input"
+              />
+              <label for="court_lost_first" class="radio-label"
+                ><span class="custom-radio"></span>Так, програв першу
+                інстанцію</label
+              >
+
+              <input
+                type="radio"
+                id="court_lost_appeal"
+                name="court"
+                value="Так, програв апеляцію"
+                class="radio-input"
+              />
+              <label for="court_lost_appeal" class="radio-label"
+                ><span class="custom-radio"></span>Так, програв апеляцію</label
+              >
+            </div>
+            <div class="hero-deal__btns">
+              <button
+                type="button"
+                class="hero-deal__btn hero-deal__btn_ghost prev-btn"
+              >
+                <img
+                  src="img/hero-ico-prev.svg"
+                  width="22"
+                  height="15"
+                  alt="" aria-hidden="true"
+                />
+                Назад
+              </button>
+              <button type="button" class="hero-deal__btn next-btn">
+                Далі
+                <img
+                  src="img/hero-ico-btn.svg"
+                  width="22"
+                  height="15"
+                  alt="" aria-hidden="true"
+                />
+              </button>
+            </div>
+          </div>
+
+          <!-- Штраф (Шаг 3) -->
+          <div class="hero-deal__step">
+            <div class="hero-deal__caption">питання 3 із 3</div>
+            <div class="hero-deal__header">
+              <div class="hero-deal__img">
+                <img
+                  src="img/hero-ico-wallet.svg"
+                  width="30"
+                  height="30"
+                  alt=""
+                />
+              </div>
+              <div class="hero-deal__name">Чи сплачений штраф?</div>
+            </div>
+            <div class="radio-group">
+              <input
+                type="radio"
+                id="fine_unpaid"
+                name="fine"
+                value="Штраф не сплачений"
+                class="radio-input"
+                checked
+              />
+              <label for="fine_unpaid" class="radio-label"
+                ><span class="custom-radio"></span>Штраф не сплачений</label
+              >
+
+              <input
+                type="radio"
+                id="fine_paid"
+                name="fine"
+                value="Штраф сплачений"
+                class="radio-input"
+              />
+              <label for="fine_paid" class="radio-label"
+                ><span class="custom-radio"></span>Штраф сплачений</label
+              >
+            </div>
+            <div class="hero-deal__btns">
+              <button
+                type="button"
+                class="hero-deal__btn hero-deal__btn_ghost prev-btn"
+              >
+                <img
+                  src="img/hero-ico-prev.svg"
+                  width="22"
+                  height="15"
+                  alt="" aria-hidden="true"
+                />
+                Назад
+              </button>
+              <button type="button" class="hero-deal__btn next-btn">
+                Далі
+                <img
+                  src="img/hero-ico-btn.svg"
+                  width="22"
+                  height="15"
+                  alt="" aria-hidden="true"
+                />
+              </button>
+            </div>
+          </div>
+
+          <!-- Результат (Финал) -->
+          <div class="hero-deal__step">
+            <div class="hero-deal__header">
+              <div class="hero-deal__img">
+                <img
+                  src="img/hero-ico-user.svg"
+                  width="30"
+                  height="30"
+                  alt=""
+                />
+              </div>
+              <div class="hero-deal__name">Заповніть ваші дані</div>
+            </div>
+            <div class="hero-deal__prospect">
+              <div class="hero-deal__main">
+                <div class="hero-deal__mark">Оцінка перспективи</div>
+                <div class="hero-deal__result">Високі шанси на захист</div>
+              </div>
+              <div class="hero-deal__percent">84%</div>
+            </div>
+            <div class="input-group">
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="user_name"
+                  class="text-input"
+                  placeholder="Ваше ім'я"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+              <div class="input-wrapper">
+                <input
+                  type="tel"
+                  id="user_phone"
+                  class="text-input"
+                  placeholder="+38 (0XX) XXX-XX-XX"
+                  autocomplete="tel"
+                  required
+                />
+              </div>
+            </div>
+            <div class="hero-deal__btns">
+              <button type="submit" class="hero-deal__btn">
+                Перевірити свою справу
+                <img
+                  src="img/hero-ico-btn.svg"
+                  width="22"
+                  height="15"
+                  alt="" aria-hidden="true"
+                />
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="hero-deal__free">
+          <img
+            src="img/hero-ico-lock.svg"
+            width="20"
+            height="20"
+            alt=""
+            aria-hidden="true"
+          />
+          Це безкоштовно та конфіденційно
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Маска телефона (глобальный модуль tel-mask.js)
+    if (window.UAPhoneMask) {
+      window.UAPhoneMask.bind("#user_phone", "#hero-deal-form");
+    }
+
+    const form = document.getElementById("hero-deal-form");
+    if (!form) return;
+
+    const steps = Array.from(form.querySelectorAll(".hero-deal__step"));
+    const percentEl = document.querySelector(".hero-deal__percent");
+    const resultEl = document.querySelector(".hero-deal__result");
+
+    // 1. Баллы за ответы (ключи = value радио-кнопок)
+    const protocolMap = {
+      "До 30 днів": 95,
+      "До 6 місяців": 65,
+      "Більше року": 20,
+      "Є судовий процес": 20,
+    };
+
+    const courtMap = {
+      "Суд не відбувся": 0,
+      "Так, справа розглядається": -5,
+      "Так, програв першу інстанцію": -20,
+      "Так, програв апеляцію": "zero",
+    };
+
+    const fineMap = {
+      "Штраф не сплачений": "keep",
+      "Штраф сплачений": "zero",
+    };
+
+    function normalize(str) {
+      return (str || "").replace(/\s+/g, " ").trim();
+    }
+
+    // 2. Пересчёт процента шансов
+    function recalc() {
+      if (!percentEl || !resultEl) return;
+
+      // Значения выбранных радио-кнопок в каждой группе
+      const checkedValue = (name) =>
+        normalize(form.querySelector(`input[name="${name}"]:checked`)?.value);
+
+      const protocolVal = checkedValue("protocol");
+      const courtVal = checkedValue("court");
+      const fineVal = checkedValue("fine");
+
+      // Считаем базовый балл по протоколу
+      let base = protocolMap[protocolVal] || 0;
+
+      // Эффект суда
+      const courtEffect = courtMap[courtVal];
+      if (courtEffect === "zero") {
+        base = 0;
+      } else {
+        base += courtEffect || 0;
+      }
+
+      // Эффект штрафа
+      const fineEffect = fineMap[fineVal];
+      if (fineEffect === "zero") {
+        base = 0;
+      }
+
+      // Ограничения лимитов
+      if (base < 0) base = 0;
+      if (base > 100) base = 100;
+
+      // Выводим процент
+      percentEl.textContent = base + "%";
+
+      // Сброс старых классов цвета
+      percentEl.classList.remove("green", "yellow", "red");
+      resultEl.classList.remove("green", "yellow", "red");
+
+      // Вердикт и цвет
+      if (base >= 80) {
+        percentEl.classList.add("green");
+        resultEl.classList.add("green");
+        resultEl.textContent = "Високі шанси на захист";
+      } else if (base >= 50) {
+        percentEl.classList.add("yellow");
+        resultEl.classList.add("yellow");
+        resultEl.textContent = "Середні шанси";
+      } else if (base > 0) {
+        percentEl.classList.add("red");
+        resultEl.classList.add("red");
+        resultEl.textContent = "Низькі шанси";
+      } else {
+        percentEl.classList.add("red");
+        resultEl.classList.add("red");
+        resultEl.textContent = "Шанси відсутні";
+      }
+    }
+
+    // Слушаем изменения радио-кнопок «на лету»
+    form.addEventListener("change", (e) => {
+      if (e.target.classList.contains("radio-input")) {
+        recalc();
+      }
+    });
+
+    // --- 3. ЛОГИКА ПЕРЕКЛЮЧЕНИЯ ШАГОВ (ДАЛЕЕ / НАЗАД) ---
+    form.addEventListener("click", (e) => {
+      const currentStep = e.target.closest(".hero-deal__step");
+      if (!currentStep) return;
+
+      const currentIndex = steps.indexOf(currentStep);
+
+      // Клик по кнопке "Далі"
+      if (e.target.closest(".next-btn")) {
+        if (currentIndex < steps.length - 1) {
+          currentStep.classList.remove("show");
+          steps[currentIndex + 1].classList.add("show");
+        }
+      }
+
+      // Клик по кнопке "Назад"
+      if (e.target.closest(".prev-btn")) {
+        if (currentIndex > 0) {
+          currentStep.classList.remove("show");
+          steps[currentIndex - 1].classList.add("show");
+        }
+      }
+    });
+
+    // --- 4. ВАЛИДАЦИЯ И ОТПРАВКА ДАННЫХ ФОРМЫ КВИЗА ---
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      // Проверяем валидность номера перед отправкой с помощью модуля маски
+      let phoneValidation = {
+        valid: true,
+        normalized: document.getElementById("user_phone")?.value,
+      };
+
+      if (window.UAPhoneMask) {
+        phoneValidation = window.UAPhoneMask.validate(
+          "#user_phone",
+          "#hero-deal-form",
+        );
+      }
+
+      // Если номер телефона не прошел проверку — останавливаем отправку
+      if (!phoneValidation.valid) {
+        return false;
+      }
+
+      // Автоматически собираем данные формы (выбранные радио-кнопки)
+      const data = new FormData(e.target);
+      const obj = {};
+
+      data.forEach((value, key) => {
+        obj[key] = value.trim();
+      });
+
+      // Дописываем контакты, финальный процент и текстовый результат
+      obj["user_name"] =
+        document.getElementById("user_name")?.value.trim() || "";
+      obj["user_phone"] =
+        phoneValidation.normalized ||
+        document.getElementById("user_phone")?.value.trim();
+      obj["percent"] = percentEl ? percentEl.textContent : "0%";
+      obj["result"] = resultEl ? resultEl.textContent : "";
+
+      // UTM-метки из localStorage
+      [
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_term",
+        "utm_content",
+      ].forEach((key) => {
+        const val = localStorage.getItem(key);
+        if (val) obj[key] = val;
+      });
+
+      // Демо-режим (GitHub Pages): бэкенда нет — сразу показываем страницу «Спасибо»
+      if (location.hostname.endsWith("github.io")) {
+        window.location.href = "thank.html";
+        return;
+      }
+
+      // Отправка данных на сервер
+      fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(obj),
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then(() => {
+          // Аналитика Google и Facebook
+          if (typeof gtag === "function") {
+            gtag("event", "generate_lead", {
+              event_category: "form",
+              event_label: "quiz_or_application",
+            });
+          }
+          if (typeof fbq === "function") {
+            fbq("track", "Lead");
+          }
+
+          // Редирект на страницу спасибо
+          window.location.href = "thank.html";
+        })
+        .catch((err) => console.error("Ошибка при отправке квиза:", err));
+    });
+
+    // Делаем первый расчет сразу при инициализации страницы для дефолтных checked радио-кнопок
+    recalc();
+  });
+</script>

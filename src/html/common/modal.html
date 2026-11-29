@@ -1,0 +1,49 @@
+
+<div id="modal-auth" class="modal modal-auth">
+  <div class="modal__wrapper">
+    <div data-modal-content class="modal__content modal-auth__content">
+      <button
+        class="modal__close"
+        data-close-button
+        aria-label="Закрити вікно"
+      ></button>
+      <div class="modal-form">
+        <div class="modal-form__caption">Заповніть форму</div>
+        <div class="modal-form__text">
+          Та ми зв’яжемось з вами найближчим часом
+        </div>
+        <form data-form-js>
+          <label class="modal-form__legend" for="modal-name">Ваше ім’я</label>
+          <input
+            type="text"
+            id="modal-name"
+            name="name"
+            placeholder="Імʼя"
+            autocomplete="name"
+            required
+          />
+          <label class="modal-form__legend" for="modal-phone">
+            Ваш телефон
+          </label>
+          <input
+            type="tel"
+            id="modal-phone"
+            autocomplete="tel"
+            name="phone"
+            placeholder="Номер телефону"
+            required
+          />
+          <button type="submit" class="hero-deal__btn">
+            Перевірити свою справу
+            <img
+              src="img/hero-ico-btn.svg"
+              width="22"
+              height="15"
+              alt="" aria-hidden="true"
+            />
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

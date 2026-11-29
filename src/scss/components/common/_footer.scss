@@ -1,0 +1,74 @@
+.footer {
+  padding-top: 4rem;
+  padding-bottom: fluid(2rem, 1rem);
+
+  &__wrapper {
+    display: flex;
+    justify-content: space-between;
+    border-radius: 1.6rem;
+    padding: fluid(2.5rem, 1.9rem) fluid(3.5rem, 1.9rem);
+    background: #050c16;
+    gap: fluid(2rem, 2.5rem);
+
+    @media (max-width: em(930)) {
+      flex-direction: column;
+    }
+  }
+
+  &__item {
+    display: flex;
+    gap: 2.5rem;
+
+    @media (max-width: em(600)) {
+      flex-direction: column;
+    }
+  }
+
+  &__ico {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.9rem;
+    min-width: fluid(6.5rem, 3.5rem);
+    min-height: fluid(6.5rem, 3.5rem);
+    max-width: fluid(6.5rem, 3.5rem);
+    max-height: fluid(6.5rem, 3.5rem);
+    background: #433be9;
+
+    img {
+      width: fluid(3.3rem, 1.9rem);
+    }
+  }
+
+  &__block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  &__text {
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: fluid(1.4rem, 1.2rem);
+    color: #fff;
+  }
+
+  &__caption {
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: fluid(1.8rem, 1.6rem);
+    color: #fff;
+  }
+
+  &__tel {
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: fluid(2.5rem, 2rem);
+    color: #fff;
+  }
+
+  &__socials {
+    display: flex;
+    gap: 0.7rem;
+  }
+}

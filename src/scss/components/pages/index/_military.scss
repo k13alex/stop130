@@ -1,0 +1,111 @@
+.military {
+  padding-top: fluid(10rem, 6rem);
+
+  &__wrapper {
+    border-radius: 3rem;
+    padding: fluid(8rem, 3rem) fluid(8rem, 1rem);
+    background-image: url("../img/military-bg.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  &__caption {
+    border-radius: 100rem;
+    padding: 0.5rem 1.5rem;
+    width: max-content;
+    font-family: var(--second-family);
+    font-weight: 600;
+    font-size: fluid(1.4rem, 1.2rem);
+    line-height: 150%;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  &__title {
+    margin-top: 1.5rem;
+    width: 100%;
+    max-width: 74rem;
+    font-family: var(--second-family);
+    font-weight: 700;
+    font-size: fluid(5rem, 3rem);
+    line-height: 120%;
+    color: #fff;
+  }
+
+  &__text {
+    margin-top: 1.5rem;
+    width: 100%;
+    max-width: 55rem;
+    font-family: var(--second-family);
+    font-weight: 400;
+    font-size: fluid(1.8rem, 1.6rem);
+    line-height: 150%;
+    color: #fff;
+  }
+
+  &__block {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 3rem;
+    width: 100%;
+    max-width: 70rem;
+    gap: 2rem;
+
+    @media (max-width: em(700)) {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+
+  &-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+
+    &__img {
+      border-radius: 0.8rem;
+      min-width: fluid(4.5rem, 3.5rem);
+      min-height: fluid(4.5rem, 3.5rem);
+      max-width: fluid(4.5rem, 3.5rem);
+      max-height: fluid(4.5rem, 3.5rem);
+      background: rgba(255, 255, 255, 0.15);
+      background-image: url("../img/military-check.svg");
+      background-position: center;
+      background-size: 2.3rem;
+      background-repeat: no-repeat;
+    }
+
+    &__title {
+      font-family: var(--second-family);
+      font-weight: 700;
+      font-size: fluid(1.8rem, 1.6rem);
+      color: #fff;
+    }
+
+    &__text {
+      margin-top: 0.7rem;
+      font-family: var(--second-family);
+      font-weight: 400;
+      font-size: fluid(1.6rem, 1.4rem);
+      color: #fff;
+    }
+  }
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3rem;
+    border-radius: 1.5rem;
+    padding: 1.5rem 3.5rem;
+    width: max-content;
+    font-family: var(--second-family);
+    font-weight: 700;
+    font-size: fluid(1.8rem, 1.4rem);
+    line-height: 150%;
+    color: #fff;
+    background: #433be9;
+    gap: 1.5rem;
+  }
+}
