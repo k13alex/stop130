@@ -4,12 +4,28 @@
 const DIGITS_COUNT = 9; // код оператора (2) + номер (7) после «+38 (0»
 const ERROR_TEXT = "Введіть коректний номер телефону";
 
+const PREFIX = "+38 (0";
+
 // Достаёт 9 значащих цифр из любого ввода: «067…», «+38067…», «380…»
 const getDigits = (value) => {
+  // Поле уже отформатировано — берём только то, что после «+38 (0»
+  if (value.startsWith(PREFIX)) {
+    return value.slice(PREFIX.length).replace(/\D/g, "").slice(0, DIGITS_COUNT);
+  }
   let digits = value.replace(/\D/g, "");
   if (digits.startsWith("380")) digits = digits.slice(3);
   else if (digits.startsWith("0")) digits = digits.slice(1);
   return digits.slice(0, DIGITS_COUNT);
+};
+
+// Форматирует ввод «на лету», не мешая набирать код страны посимвольно
+const formatInput = (raw) => {
+  if (!raw.startsWith(PREFIX)) {
+    const typed = raw.replace(/\D/g, "");
+    if (typed === "3" || typed === "38") return `+${typed}`; // набирают «+38…»
+    if (typed === "380" || typed === "0") return PREFIX;
+  }
+  return format(getDigits(raw));
 };
 
 const format = (digits) => {
@@ -27,7 +43,8 @@ const findInput = (inputSelector, formSelector) => {
 };
 
 const setError = (input, message) => {
-  let error = input.parentElement.querySelector(".phone-error");
+  const next = input.nextElementSibling;
+  let error = next?.classList.contains("phone-error") ? next : null;
   if (!message) {
     error?.remove();
     input.classList.remove("is-invalid");
@@ -38,7 +55,7 @@ const setError = (input, message) => {
     error = document.createElement("div");
     error.className = "phone-error";
     error.setAttribute("role", "alert");
-    input.parentElement.appendChild(error);
+    input.after(error);
   }
   error.textContent = message;
   input.classList.add("is-invalid");
@@ -49,7 +66,7 @@ const attach = (input) => {
   if (!input || input.dataset.phoneMask) return;
   input.dataset.phoneMask = "true";
   input.addEventListener("input", () => {
-    input.value = format(getDigits(input.value));
+    input.value = formatInput(input.value);
     setError(input, "");
   });
 };

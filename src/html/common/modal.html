@@ -1,18 +1,26 @@
 
-<div id="modal-auth" class="modal modal-auth">
+<div
+  id="modal-auth"
+  class="modal modal-auth"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-auth-title"
+  aria-hidden="true"
+>
   <div class="modal__wrapper">
     <div data-modal-content class="modal__content modal-auth__content">
       <button
+        type="button"
         class="modal__close"
         data-close-button
         aria-label="Закрити вікно"
       ></button>
       <div class="modal-form">
-        <div class="modal-form__caption">Заповніть форму</div>
+        <div class="modal-form__caption" id="modal-auth-title">Заповніть форму</div>
         <div class="modal-form__text">
           Та ми зв’яжемось з вами найближчим часом
         </div>
-        <form data-form-js>
+        <form>
           <label class="modal-form__legend" for="modal-name">Ваше ім’я</label>
           <input
             type="text"

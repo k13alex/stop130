@@ -1,71 +1,62 @@
+// Модальные окна.
+// Триггер: любой элемент с data-modal-target="#id-модалки".
+// Закрытие: кнопка [data-close-button], клик по фону, Esc.
 export const modal = () => {
-  function openModal(modal) {
-    if (modal) {
-      document.body.style.paddingRight = `10px`;
-      modal.classList.add("show");
-      document.body.classList.add("no-scroll");
-    }
-  }
+  let lastTrigger = null;
 
-  function closeModal(modal) {
-    if (modal) {
-      document.body.style.paddingRight = "";
-      modal.classList.remove("show");
-      document.body.classList.remove("no-scroll");
-    }
-  }
+  const openModal = (modalEl, trigger) => {
+    if (!modalEl) return;
+    lastTrigger = trigger;
 
-  // Открытие модалки
+    // Компенсируем исчезающий скроллбар, чтобы страница не «прыгала»
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.paddingRight = `${scrollbarWidth}px`;
+    document.body.classList.add("no-scroll");
+
+    modalEl.classList.add("show");
+    modalEl.setAttribute("aria-hidden", "false");
+
+    // Фокус на первое поле — сразу можно печатать
+    const firstField =
+      modalEl.querySelector("input") ?? modalEl.querySelector("button");
+    setTimeout(() => firstField?.focus(), 100);
+  };
+
+  const closeModal = (modalEl) => {
+    if (!modalEl) return;
+    document.body.style.paddingRight = "";
+    document.body.classList.remove("no-scroll");
+
+    modalEl.classList.remove("show");
+    modalEl.setAttribute("aria-hidden", "true");
+
+    lastTrigger?.focus();
+    lastTrigger = null;
+  };
+
   document.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-modal-target]");
     if (trigger) {
-      const modalSelector = trigger.getAttribute("data-modal-target");
-      const modal = document.querySelector(modalSelector);
-      openModal(modal);
+      event.preventDefault();
+      openModal(
+        document.querySelector(trigger.dataset.modalTarget),
+        trigger,
+      );
+      return;
     }
+
+    const modalEl = event.target.closest(".modal");
+    if (!modalEl) return;
+
+    const isCloseButton = event.target.closest("[data-close-button]");
+    const isOutsideContent = !event.target.closest("[data-modal-content]");
+    if (isCloseButton || isOutsideContent) closeModal(modalEl);
   });
 
-  // Закрытие модалки по кнопке или клику вне контента
-  document.addEventListener("click", (event) => {
-    // Закрытие по кнопке
-    if (event.target.hasAttribute("data-close-button")) {
-      const modal = event.target.closest(".modal");
-      closeModal(modal);
-    }
-
-    // Закрытие по фону
-    const modal = event.target.closest(".modal");
-    const isContent = event.target.closest("[data-modal-content]");
-    if (modal && !isContent) {
-      closeModal(modal);
-    }
-  });
-
-  // Закрытие по Escape
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      document.querySelectorAll(".modal.show").forEach((modal) => {
-        closeModal(modal);
-      });
+      document.querySelectorAll(".modal.show").forEach(closeModal);
     }
   });
-
-  {
-    /* 
-      data-modal-target="#modal-auth"  --trigger
-    
-      <div id="modal-auth" class="modal modal-auth">
-        <div class="modal__wrapper">
-          <div data-modal-content class="modal__content modal-auth__content">
-            <button
-              class="modal__close"
-              data-close-button
-              aria-label="Close modal window"
-            ></button>
-            
-          </div>
-        </div>
-      </div> 
-      */
-  }
 };

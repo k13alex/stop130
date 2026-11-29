@@ -44,6 +44,11 @@ body {
   color: #050c16;
   background: #fafafc;
 
+  // Открыта модалка
+  &.no-scroll {
+    overflow: hidden;
+  }
+
   &.lock {
     position: fixed;
     left: 0;

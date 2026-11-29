@@ -55,16 +55,25 @@
       color: #050c16;
     }
 
+    form {
+      margin-top: fluid(3.5rem, 2.5rem);
+    }
+
+    // label — строчный элемент, без display: block margin не работает
     &__legend {
-      margin-top: fluid(3rem, 1.5rem);
+      display: block;
       font-family: var(--font-family);
       font-weight: 700;
       font-size: 1.8rem;
       color: #050c16;
+
+      &:not(:first-child) {
+        margin-top: fluid(2.5rem, 2rem);
+      }
     }
 
     input {
-      margin-top: fluid(2rem, 1.5rem);
+      margin-top: 1rem;
       outline: none;
       border: 1px solid rgba(5, 12, 22, 0.2);
       border-radius: 1rem;
@@ -74,7 +83,8 @@
     }
 
     .hero-deal__btn {
-      margin-top: 3rem;
+      margin-top: fluid(3.5rem, 2.5rem);
+      width: 100%;
     }
   }
 

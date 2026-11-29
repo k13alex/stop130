@@ -1,6 +1,6 @@
 "use strict";
 
-// Connecting vendors (plugins)
+// Vendors
 import "./_vendor";
 
 // Functions
@@ -13,20 +13,31 @@ import {
   phoneMask,
 } from "./functions/";
 
-// Маска телефона доступна inline-скриптам форм (hero, know)
-window.UAPhoneMask = phoneMask;
+// Components
+import {
+  saveUtm,
+  quiz,
+  knowForm,
+  modalForm,
+  videoReviews,
+} from "./components/";
 
 window.addEventListener("DOMContentLoaded", () => {
+  saveUtm();
   phoneMask.bindAll();
   mobileCheck();
   accordion(
     ".faq__list", // accordionParentSelector
     "faq__item-title", // accordionHeadClass
     ".faq__item", // accordionItemSelector
-    "faq__item--active", // accordionActiveClass (будь-який клас для відкритого елемента)
-    true, // openOneItem (true = відкритий тільки один пункт)
+    "faq__item--active", // accordionActiveClass
+    true, // openOneItem — открыт только один пункт
   );
   swiper();
   burger();
   modal();
+  quiz();
+  knowForm();
+  modalForm();
+  videoReviews();
 });

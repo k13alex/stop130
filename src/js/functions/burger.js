@@ -1,6 +1,3 @@
-import { disableScroll } from "./disable-scroll";
-import { enableScroll } from "./enable-scroll";
-
 export const burger = () => {
   const burger = document?.querySelector("[data-burger]"),
     menu = document?.querySelector("[data-menu]"),
