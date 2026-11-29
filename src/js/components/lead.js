@@ -45,15 +45,6 @@ const collectUtm = () =>
     return acc;
   }, {});
 
-const trackLead = () => {
-  if (typeof window.gtag === "function") {
-    window.gtag("event", "generate_lead", { event_category: "form" });
-  }
-  if (typeof window.fbq === "function") {
-    window.fbq("track", "Lead");
-  }
-};
-
 // Отправляет заявку и переводит на страницу «Спасибо».
 // При ошибке сервера бросает исключение — форма сама решает, как его показать.
 export const sendLead = async (data) => {
@@ -74,7 +65,6 @@ export const sendLead = async (data) => {
     throw new Error(`Помилка сервера: ${response.status}`);
   }
 
-  trackLead();
   location.href = THANK_PAGE;
 };
 
